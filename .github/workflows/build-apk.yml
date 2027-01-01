@@ -18,18 +18,24 @@ jobs:
           node-version: 20
 
       - name: Setup Java
-        uses: actions/setup-jdk@v4
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Prepare web folder & Capacitor
+      - name: Prepare web folder & Capacitor config
         run: |
           mkdir -p www
           cp index.html www/index.html
+          cat <<'EOF' > capacitor.config.json
+          {
+            "appId": "com.example.ontapgpix",
+            "appName": "OnTapGpix",
+            "webDir": "www"
+          }
+          EOF
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "MyApp" "com.example.myapp" --web-dir www
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap add android
           npx cap copy android
 
