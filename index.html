@@ -53,4 +53,655 @@
     }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .tile {
-      position: relative
+      position: relative; background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 8px; text-align: center; cursor: pointer;
+    }
+    .tile .ico { font-size: 24px; margin-bottom: 6px; }
+    .tile .lbl { font-size: 13px; font-weight: 700; }
+    .badge {
+      position: absolute; top: 6px; right: 6px; background: #ef4444; color: #fff;
+      font-size: 11px; font-weight: 800; min-width: 20px; height: 20px;
+      border-radius: 999px; display: grid; place-items: center; padding: 0 5px;
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+    .mini-ico {
+      width: 46px; height: 46px; margin: 0 auto 6px; border-radius: 50%;
+      background: #eff6ff; color: var(--blue); display: grid; place-items: center; font-size: 20px;
+    }
+    .mini-lbl { font-size: 11px; font-weight: 700; line-height: 1.25; }
+    .list-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px; border-radius: 14px; background: var(--card);
+      border: 1px solid var(--border); margin-top: 8px; cursor: pointer;
+    }
+    .list-left { display: flex; align-items: center; gap: 12px; }
+    .list-ico {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: #eff6ff; display: grid; place-items: center; font-size: 20px;
+    }
+    .list-title { font-weight: 800; font-size: 14px; }
+    .list-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .quiz-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .q-text { font-size: 16px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; }
+    .q-img {
+      width: 100%; max-height: 220px; object-fit: contain; border-radius: 12px;
+      background: #f8fafc; border: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .opt {
+      width: 100%; text-align: left; padding: 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: #fff; font-size: 14px;
+      margin-bottom: 8px; cursor: pointer;
+    }
+    .opt.correct { border-color: var(--green); background: #ecfdf5; color: #065f46; font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: #fef2f2; color: #991b1b; font-weight: 700; }
+    .row-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .btn { border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-soft { background: #e2e8f0; color: var(--text); }
+    .explain { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #f1f5f9; font-size: 13px; line-height: 1.45; }
+
+    .modal {
+      position: fixed; inset: 0; background: #f8fafc; z-index: 50;
+      display: flex; flex-direction: column;
+    }
+    .modal-head {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+      background: #fff; border-bottom: 1px solid var(--border); font-weight: 800; font-size: 17px;
+    }
+    .modal-body {
+      flex: 1; overflow-y: auto; padding: 12px 14px 24px;
+      font-size: calc(14px * var(--font-scale)); line-height: 1.5;
+    }
+    .doc-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 12px;
+    }
+    .doc-card.soft-blue { background: #eef6ff; border-color: #bfdbfe; }
+    .doc-card.soft-amber { background: #fffbeb; border-color: #fde68a; }
+    .doc-card.soft-purple { background: #f5f3ff; border-color: #ddd6fe; }
+    .doc-title { color: #b91c1c; font-weight: 800; margin: 0 0 8px; font-size: 1.08em; }
+    .doc-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .doc-table th, .doc-table td { border: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: top; }
+    .doc-table th { background: #e0f2fe; text-align: center; }
+    .hl { background: #fef08a; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+    .age-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .age-box { background: #eff6ff; border-radius: 12px; padding: 10px; text-align: center; }
+    .age-box b { font-size: 1.35em; color: #1d4ed8; display: block; }
+    .jump-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-top: 10px; }
+    .dash-item { background: #0f172a; color: #fff; border-radius: 12px; padding: 10px 6px; font-size: 12px; font-weight: 700; }
+    .dash-item svg { width: 44px; height: 44px; display: block; margin: 0 auto 4px; }
+    .sign-svg { width: 48px; height: 48px; flex-shrink: 0; }
+    .diagram-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 8px; margin-top: 8px; text-align: center;
+    }
+    .modal-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; background: #fff; border-top: 1px solid var(--border);
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 8px 0 10px; z-index: 20;
+    }
+    .nav-btn {
+      background: none; border: 0; color: var(--muted); font-size: 12px;
+      font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--blue); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="sign">GPLX</div>
+        <div>
+          <div class="sub">600 câu hỏi</div>
+          <div class="title">Ôn thi lý thuyết GPLX</div>
+        </div>
+      </div>
+      <button class="btn btn-soft" onclick="resetProgress()" title="Đặt lại tiến độ">↺</button>
+    </div>
+    <div class="header-row">
+      <div class="year">2027</div>
+      <button class="rank-btn" id="rankBtn" onclick="cycleRank()">HẠNG DE</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <section id="tab-home">
+      <div class="card progress-card">
+        <div class="progress-head">
+          <span>Tiến độ học</span>
+          <span id="progText">0 / 600</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="progBar"></div></div>
+        <div class="stats">
+          <div><b class="ok" id="statOk">0</b> đúng</div>
+          <div><b class="bad" id="statBad">0</b> sai</div>
+          <div><b class="rem" id="statRem">600</b> còn</div>
+        </div>
+      </div>
+
+      <div class="section-title">Chức năng chính</div>
+      <div class="card">
+        <div class="grid-3">
+          <div class="tile" onclick="openMode('learn')"><div class="ico">📘</div><div class="lbl">Học tập</div></div>
+          <div class="tile" onclick="openMode('signs')"><div class="ico">🛑</div><div class="lbl">Biển báo</div></div>
+          <div class="tile" onclick="openMode('exam')"><div class="ico">🗓️</div><div class="lbl">Thi thử</div></div>
+          <div class="tile" onclick="openMode('hard')"><div class="ico">📈</div><div class="lbl">Hay sai</div></div>
+          <div class="tile" onclick="openMode('wrong')"><div class="badge" id="wrongBadge">0</div><div class="ico">❌</div><div class="lbl">Đang sai</div></div>
+          <div class="tile" onclick="openMode('saved')"><div class="ico">🔖</div><div class="lbl">Đánh dấu</div></div>
+        </div>
+      </div>
+
+      <div class="section-title">Ghi nhớ & chuyên đề khó</div>
+      <div class="card">
+        <div class="grid-4">
+          <div onclick="openDoc('sec-index')" style="cursor:pointer">
+            <div class="mini-ico">📖</div><div class="mini-lbl">Tổng hợp kiến thức</div>
+          </div>
+          <div onclick="openDoc('sec-ranks')" style="cursor:pointer">
+            <div class="mini-ico">🪪</div><div class="mini-lbl">Hạng GPLX</div>
+          </div>
+          <div onclick="openDoc('sec-ages')" style="cursor:pointer">
+            <div class="mini-ico">🎂</div><div class="mini-lbl">Độ tuổi GPLX</div>
+          </div>
+          <div onclick="openDoc('sec-speed')" style="cursor:pointer">
+            <div class="mini-ico">⏱️</div><div class="mini-lbl">Tốc độ tối đa</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Thực hành</div>
+      <div class="list-item" onclick="openDoc('sec-sahi')">
+        <div class="list-left"><div class="list-ico">🚦</div><div><div class="list-title">Sa hình</div><div class="list-desc">Sát hạch lái xe trong hình</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="list-item" onclick="openDoc('sec-rules')">
+        <div class="list-left"><div class="list-ico">🚚</div><div><div class="list-title">Đường trường</div><div class="list-desc">Sát hạch lái xe trên đường</div></div></div>
+        <span>›</span>
+      </div>
+    </section>
+
+    <section id="tab-study" class="hidden"><div class="card" id="studyBox"></div></section>
+
+    <section id="tab-result" class="hidden">
+      <div class="card">
+        <div class="list-title">Tổng kết ôn tập</div>
+        <div class="list-desc" id="resultSummary" style="margin-top:8px;"></div>
+        <div class="row-btns">
+          <button class="btn btn-primary" onclick="openMode('wrong')">Ôn lại câu đang sai</button>
+          <button class="btn btn-soft" onclick="openDoc('sec-index')">Mở Tổng hợp kiến thức</button>
+          <button class="btn btn-soft" onclick="switchTab('home')">Về trang chủ</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal hidden" id="docModal">
+    <div class="modal-head">
+      <button class="btn btn-soft" onclick="closeDoc()">‹</button>
+      <span>Tổng hợp kiến thức</span>
+    </div>
+    <div class="modal-body" id="docBody">
+      <div class="doc-card" id="sec-index">
+        <div class="doc-title" style="text-align:center;">TỔNG HỢP GHI NHỚ LÝ THUYẾT GPLX</div>
+        <div class="jump-grid">
+          <button class="btn btn-soft" onclick="jumpDoc('sec-prohibited')">Nghiêm cấm</button>
+          <button class="btn btn-soft" onclick="jumpDoc('sec-viol')">Xử lý</button>
+          <button class="btn btn-soft" onclick="jumpDoc('sec-concepts')">Khái niệm</button>
+          <button class="btn btn-soft" onclick="jumpDoc('sec-rules')">Quy tắc</button>
+          <button class="btn btn-soft" onclick="jumpDoc('sec-tech')">Cấu tạo</button>
+          <button class="btn btn-soft" onclick="jumpDoc('sec-ranks')">Hạng GPLX</button>
+          <button class="btn btn-soft" onclick="jumpDoc('sec-ages')">Độ tuổi</button>
+          <button class="btn btn-soft" onclick="jumpDoc('sec-speed')">Tốc độ</button>
+          <button class="btn btn-soft" onclick="jumpDoc('sec-speed')">Khoảng cách</button>
+          <button class="btn btn-soft" onclick="jumpDoc('sec-sahi')">Sa hình</button>
+        </div>
+      </div>
+
+      <div class="doc-card soft-amber" id="sec-prohibited">
+        <div class="doc-title">🚫 Các hành vi bị NGHIÊM CẤM</div>
+        <ol style="margin:0;padding-left:18px;">
+          <li>Đưa xe không có chứng nhận kiểm định an toàn kỹ thuật bảo vệ môi trường + hết niên hạn sử dụng tham gia giao thông (<b>2 ý</b>).</li>
+          <li>Cấm đua xe, tổ chức đua xe, lạng lách đánh võng, rú ga liên tục.</li>
+          <li>Điều khiển phương tiện mà trong cơ thể có <span class="hl">nồng độ cồn</span> hoặc có <span class="hl">chất ma túy</span>.</li>
+          <li>Xúc phạm, đe dọa, cản trở chống đối hiệu lệnh của người thi hành công vụ về đảm bảo trật tự ATGT đường bộ.</li>
+          <li>Cải tạo trái phép; cố ý can thiệp làm sai lệch chỉ số trên đồng hồ báo quãng đường đã chạy của xe ô tô; cắt, hàn, tẩy xóa, đục sửa...</li>
+          <li>Lắp đặt, sử dụng thiết bị âm thanh, ánh sáng trên xe gây mất trật tự, ATGT + cản trở người, phương tiện tham gia giao thông...</li>
+          <li>Sản xuất, sử dụng, mua bán trái phép biển số xe.</li>
+          <li>Dùng tay cầm và sử dụng điện thoại hoặc thiết bị điện tử khác khi đang lái xe.</li>
+          <li>Buông cả hai tay; đứng, nằm trên xe điều khiển xe mô tô; sử dụng chân chống hoặc vật khác quệt xuống đường khi xe đang chạy.</li>
+          <li>Sử dụng ô, thiết bị âm thanh, trừ thiết bị trợ thính (xe mô tô).</li>
+        </ol>
+      </div>
+
+      <div class="doc-card" id="sec-viol">
+        <div class="doc-title">⚖️ Xử lý vi phạm</div>
+        <ol style="margin:0;padding-left:18px;">
+          <li>Hành vi đua xe trái phép tùy theo mức độ có thể bị xử lý hành chính hoặc hình sự.</li>
+          <li>Người điều khiển xe dương tính với ma túy: bị phạt tiền và tước GPLX.</li>
+          <li>Người điều khiển xe trong cơ thể có nồng độ cồn: bị phạt tiền và có thể bị tước GPLX.</li>
+          <li>Nếu người ngồi sau không đội mũ bảo hiểm thì cả người điều khiển và người ngồi sau đều bị phạt.</li>
+        </ol>
+      </div>
+
+      <div class="doc-card soft-blue" id="sec-concepts">
+        <div class="doc-title">📘 Khái niệm</div>
+        <ol style="margin:0;padding-left:18px;">
+          <li>Có năm (05) nhóm biển báo hiệu đường bộ.</li>
+          <li>Đường bộ được phân thành 07 loại đường (theo chức năng phục vụ).</li>
+          <li>Người điều khiển phương tiện giao thông gồm: người điều khiển xe cơ giới (người lái xe); người điều khiển xe thô sơ; người điều khiển xe máy chuyên dùng.</li>
+          <li>Người lái xe là người điều khiển xe cơ giới.</li>
+          <li>Người điều khiển giao thông: cảnh sát giao thông + người được giao nhiệm vụ hướng dẫn giao thông.</li>
+          <li>Làn đường: có đủ chiều rộng cho xe chạy an toàn.</li>
+          <li>Dừng xe là trạng thái đứng yên tạm thời trong một khoảng thời gian cần thiết.</li>
+          <li>Đỗ xe là trạng thái đứng yên không giới hạn thời gian.</li>
+        </ol>
+      </div>
+
+      <div class="doc-card" id="sec-rules">
+        <div class="doc-title">📐 Các quy tắc</div>
+        <p><b>1. Quan sát – giảm tốc độ – dừng lại khi cần:</b> Đường hẹp, quanh co, đèo dốc; cầu/cống hẹp, đập tràn, đường ngầm, hầm; trời mưa, gió, sương, khói, bụi; vạch sang đường người đi bộ.</p>
+        <p><b>2. Hiệu lệnh của CSGT:</b> Tay dang ngang: trước sau dừng lại, trái phải đi. Tay giơ thẳng đứng: tất cả các hướng dừng lại.</p>
+        <p><b>3. Báo hiệu đường bộ:</b> Thứ tự ưu tiên: <span class="hl">Người – đèn – biển – vạch</span>. Biển tạm thời &gt; biển cố định. Đèn vàng: dừng lại trước vạch dừng.</p>
+        <p><b>4. Thời gian lái xe:</b> Không quá <b>10 giờ/ngày</b> và không quá <b>04 giờ liên tục</b>.</p>
+        <p><b>5. Sử dụng làn đường:</b> Xe chạy chậm hơn đi về bên phải. Xe thô sơ đi làn bên phải trong cùng; xe cơ giới, xe máy chuyên dùng đi làn bên trái.</p>
+        <p><b>6. Sử dụng đèn, còi:</b> Không còi liên tục; không còi <b>22h – 5h</b> trong khu đông dân cư. Trong khu đông dân cư có đèn chiếu sáng đang hoạt động chỉ dùng đèn chiếu gần (đèn cốt).</p>
+        <p><b>7. Đỗ xe:</b> Cách lề/vỉa hè không quá <b>0,25m</b>; cách xe đang đỗ ngược chiều tối thiểu <b>20m</b>.</p>
+        <p><b>8. Nhường đường:</b> Xuống dốc nhường xe lên dốc; đường không ưu tiên nhường đường ưu tiên; không vòng xuyến nhường bên phải; có vòng xuyến nhường bên trái.</p>
+        <p><b>9. Kéo xe:</b> Phanh hết hiệu lực phải nối thanh cứng. Đã kéo 1 xe hoặc rơ moóc thì KHÔNG kéo thêm xe khác. Không chở người trên xe được kéo (trừ người điều khiển).</p>
+      </div>
+
+      <div class="doc-card soft-blue" id="sec-tech">
+        <div class="doc-title">🔧 Cấu tạo và sửa chữa & Đèn cảnh báo táp-lô</div>
+        <ul style="margin:0;padding-left:18px;">
+          <li>Kính chắn gió là loại kính an toàn.</li>
+          <li>Dây đai an toàn có cơ cấu hãm giữ chặt dây khi giật đột ngột.</li>
+          <li>Động cơ 4 kỳ thực hiện 4 hành trình.</li>
+          <li>Niên hạn ô tô chở người là <b>20 năm</b>, ô tô tải là <b>25 năm</b>.</li>
+          <li>Khởi động xe số tự động phải đạp phanh.</li>
+        </ul>
+        <div class="dash-grid">
+          <div class="dash-item">
+            <svg viewBox="0 0 64 64"><rect x="18" y="14" width="28" height="36" rx="5" fill="none" stroke="#ef4444" stroke-width="4"/><path d="M24 24h16M24 34h16" stroke="#ef4444" stroke-width="3"/></svg>
+            Cửa xe mở
+          </div>
+          <div class="dash-item">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="7" fill="#ef4444"/><path d="M18 48l28-20" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/></svg>
+            Chưa thắt dây
+          </div>
+          <div class="dash-item">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#ef4444" stroke-width="5"/><rect x="29" y="16" width="6" height="22" rx="3" fill="#ef4444"/><circle cx="32" cy="45" r="3.5" fill="#ef4444"/></svg>
+            Phanh tay
+          </div>
+          <div class="dash-item">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="none" stroke="#facc15" stroke-width="5"/><text x="32" y="39" text-anchor="middle" fill="#facc15" font-size="15" font-weight="800">ABS</text></svg>
+            Lỗi ABS
+          </div>
+          <div class="dash-item">
+            <svg viewBox="0 0 64 64"><path d="M16 42c0-14 7-26 16-26s16 12 16 26" fill="none" stroke="#facc15" stroke-width="5"/><rect x="29" y="22" width="6" height="16" rx="3" fill="#facc15"/><circle cx="32" cy="45" r="3.5" fill="#facc15"/></svg>
+            Áp suất lốp
+          </div>
+          <div class="dash-item">
+            <svg viewBox="0 0 64 64"><rect x="27" y="12" width="10" height="28" rx="5" fill="none" stroke="#ef4444" stroke-width="4"/><circle cx="32" cy="44" r="9" fill="#ef4444"/><path d="M12 50q10-6 20 0t20 0" fill="none" stroke="#ef4444" stroke-width="3"/></svg>
+            Nhiệt độ
+          </div>
+          <div class="dash-item">
+            <svg viewBox="0 0 64 64"><path d="M12 40h24l10-10-6-5H22l-10 15z" fill="none" stroke="#ef4444" stroke-width="4"/><circle cx="52" cy="36" r="4" fill="#ef4444"/></svg>
+            Áp suất dầu
+          </div>
+          <div class="dash-item">
+            <svg viewBox="0 0 64 64"><rect x="16" y="16" width="24" height="34" rx="4" fill="none" stroke="#facc15" stroke-width="4"/><path d="M40 24l8 8v14" fill="none" stroke="#facc15" stroke-width="4"/></svg>
+            Sắp hết xăng
+          </div>
+          <div class="dash-item">
+            <svg viewBox="0 0 64 64"><circle cx="30" cy="32" r="18" fill="none" stroke="#ef4444" stroke-width="4"/><circle cx="30" cy="32" r="5" fill="#ef4444"/><rect x="50" y="16" width="6" height="20" rx="3" fill="#ef4444"/><circle cx="53" cy="43" r="3.5" fill="#ef4444"/></svg>
+            Lỗi hệ thống lái
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-card" id="sec-ages">
+        <div class="doc-title">🎂 Chuyên đề độ tuổi</div>
+        <table class="doc-table">
+          <tr><td><b>A1, A, B1, B, C1</b></td><td style="text-align:center;"><b>18</b></td><td rowspan="4" style="text-align:center;"><b>Bốn mốc</b><br>(18, 21, 24, 27)<br>cách nhau 3 tuổi</td></tr>
+          <tr><td><b>C, BE</b></td><td style="text-align:center;"><b>21</b></td></tr>
+          <tr><td><b>D1, D2, C1E, CE</b></td><td style="text-align:center;"><b>24</b></td></tr>
+          <tr><td><b>D, D1E, D2E, DE</b></td><td style="text-align:center;"><b>27</b></td></tr>
+        </table>
+        <div class="age-grid">
+          <div class="age-box"><b>18</b>A1, A, B1, B, C1</div>
+          <div class="age-box"><b>21</b>C, BE</div>
+          <div class="age-box"><b>24</b>D1, D2, C1E, CE</div>
+          <div class="age-box"><b>27</b>D, D1E, D2E, DE</div>
+        </div>
+        <div class="doc-card soft-amber" style="margin-top:10px;margin-bottom:0;">
+          <b>Ghi nhớ làm bài nhanh:</b>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li>Đủ 16 tuổi: xe gắn máy (không cần GPLX).</li>
+            <li>Tuổi tối đa lái xe chở người &gt; 29 chỗ / giường nằm: <b>57 (nam)</b>, <b>55 (nữ)</b>.</li>
+            <li>Mốc GPLX: <b>18 – 21 – 24 – 27</b>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="doc-card" id="sec-speed">
+        <div class="doc-title">🚗 Quy định tốc độ tối đa & khoảng cách an toàn</div>
+        <table class="doc-table">
+          <tr><th>Loại xe (trừ cao tốc)</th><th>Tốc độ tối đa (km/h)</th></tr>
+          <tr><td>Xe máy chuyên dùng, xe gắn máy</td><td style="text-align:center;">40</td></tr>
+          <tr><td>Xe chở người 4 bánh có gắn động cơ</td><td style="text-align:center;">30</td></tr>
+          <tr><td>Xe chở hàng 4 bánh có gắn động cơ</td><td style="text-align:center;">50</td></tr>
+        </table>
+        <table class="doc-table">
+          <tr><th>Loại xe cơ giới đường bộ</th><th>Đường đôi / ≥2 làn/chiều</th><th>Đường 2 chiều / 1 làn/chiều</th></tr>
+          <tr><td colspan="3" style="background:#e2e8f0;text-align:center;"><b>Trong khu vực đông dân cư</b></td></tr>
+          <tr><td>Tất cả (trừ xe máy chuyên dùng, gắn máy...)</td><td style="text-align:center;">60</td><td style="text-align:center;">50</td></tr>
+          <tr><td colspan="3" style="background:#e2e8f0;text-align:center;"><b>Ngoài khu vực đông dân cư</b></td></tr>
+          <tr><td>Chở người <span class="hl">đến 28 chỗ</span> (trừ buýt); tải ≤ 3,5 tấn</td><td style="text-align:center;">90</td><td style="text-align:center;">80</td></tr>
+          <tr><td>Chở người <span class="hl">trên 28 chỗ</span> (trừ buýt); tải &gt; 3,5 tấn (trừ xi téc)</td><td style="text-align:center;">80</td><td style="text-align:center;">70</td></tr>
+          <tr><td><span class="hl">Xe buýt</span>; đầu kéo sơ mi rơ moóc (trừ xi téc); mô tô; chuyên dùng</td><td style="text-align:center;">70</td><td style="text-align:center;">60</td></tr>
+          <tr><td>Kéo <span class="hl">rơ moóc</span>; trộn vữa/bê tông; xi téc</td><td style="text-align:center;">60</td><td style="text-align:center;">50</td></tr>
+        </table>
+        <table class="doc-table">
+          <tr><th>Tốc độ lưu hành (km/h)</th><th>Khoảng cách an toàn (m)</th></tr>
+          <tr><td style="text-align:center;">V = 60</td><td style="text-align:center;"><b>35</b></td></tr>
+          <tr><td style="text-align:center;">60 &lt; v ≤ 80</td><td style="text-align:center;"><b>55</b></td></tr>
+          <tr><td style="text-align:center;">80 &lt; v ≤ 100</td><td style="text-align:center;"><b>70</b></td></tr>
+          <tr><td style="text-align:center;">100 &lt; v ≤ 120</td><td style="text-align:center;"><b>100</b></td></tr>
+        </table>
+      </div>
+
+      <div class="doc-card" id="sec-ranks">
+        <div class="doc-title">🪪 Phân hạng GPLX & Sơ đồ minh họa</div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 320 150" width="100%" style="max-width:340px;">
+            <line x1="80" y1="132" x2="80" y2="20" stroke="#16a34a" stroke-width="6"/>
+            <polygon points="80,10 72,24 88,24" fill="#16a34a"/>
+            <text x="80" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">CHỞ HÀNG (kg)</text>
+            <circle cx="80" cy="108" r="5" fill="#f59e0b"/><text x="48" y="112" font-size="11" font-weight="700">B ≤ 3.500</text>
+            <circle cx="80" cy="74" r="5" fill="#f59e0b"/><text x="16" y="78" font-size="11" font-weight="700">C1: 3.500–7.500</text>
+            <circle cx="80" cy="40" r="5" fill="#f59e0b"/><text x="48" y="44" font-size="11" font-weight="700">C &gt; 7.500</text>
+
+            <line x1="230" y1="132" x2="230" y2="20" stroke="#2563eb" stroke-width="6"/>
+            <polygon points="230,10 222,24 238,24" fill="#2563eb"/>
+            <text x="230" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">CHỞ NGƯỜI (chỗ)</text>
+            <circle cx="230" cy="112" r="5" fill="#f59e0b"/><text x="242" y="116" font-size="11" font-weight="700">B ≤ 8</text>
+            <circle cx="230" cy="86" r="5" fill="#f59e0b"/><text x="242" y="90" font-size="11" font-weight="700">D1: 8–16</text>
+            <circle cx="230" cy="60" r="5" fill="#f59e0b"/><text x="242" y="64" font-size="11" font-weight="700">D2: 16–29</text>
+            <circle cx="230" cy="34" r="5" fill="#f59e0b"/><text x="242" y="38" font-size="11" font-weight="700">D &gt; 29</text>
+          </svg>
+        </div>
+        <ul style="margin:8px 0 0;padding-left:18px;">
+          <li><b>BE:</b> Hạng B + kéo rơ moóc &gt; 750 kg.</li>
+          <li><b>CE:</b> Hạng C + kéo rơ moóc &gt; 750 kg; đầu kéo sơ mi rơ moóc.</li>
+          <li><b>DE:</b> Hạng D + kéo rơ moóc &gt; 750 kg; xe chở khách nối toa.</li>
+        </ul>
+      </div>
+
+      <div class="doc-card soft-purple" id="sec-sahi">
+        <div class="doc-title">🚦 Nguyên tắc sa hình & Sơ đồ giao lộ</div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 280 140" width="100%" style="max-width:300px;">
+            <rect x="0" y="50" width="280" height="40" fill="#e2e8f0"/>
+            <rect x="120" y="0" width="40" height="140" fill="#e2e8f0"/>
+            <line x1="0" y1="70" x2="280" y2="70" stroke="#94a3b8" stroke-dasharray="6,6"/>
+            <line x1="140" y1="0" x2="140" y2="140" stroke="#94a3b8" stroke-dasharray="6,6"/>
+            <circle cx="140" cy="70" r="18" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>
+            <text x="140" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">ƯU TIÊN</text>
+            <text x="35" y="64" font-size="10" font-weight="700" fill="#dc2626">Chữa cháy</text>
+            <text x="180" y="64" font-size="10" font-weight="700" fill="#0f172a">Quân sự / CA</text>
+            <text x="140" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Cứu thương</text>
+          </svg>
+        </div>
+        <ul style="margin:8px 0 0;padding-left:18px;">
+          <li>Thứ tự ưu tiên không có vòng xuyến: Xe vào ngã ba, ngã tư trước → Xe ưu tiên → Đường ưu tiên → Đường cùng cấp (bên phải trống – rẽ phải – đi thẳng – rẽ trái).</li>
+          <li>Giao nhau cùng cấp có vòng xuyến: Chưa vào ưu tiên bên phải; đã vào ưu tiên từ bên trái tới.</li>
+          <li>Xe xuống dốc phải nhường xe đang lên dốc.</li>
+          <li>Xe ưu tiên: <b>Chữa cháy &gt; Quân sự = Công an &gt; Cứu thương</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-soft" onclick="changeScale(-0.1)">🔍-</button>
+      <button class="btn btn-soft" onclick="changeScale(0.1)">🔍+</button>
+      <button class="btn btn-soft" onclick="resetScale()">Cỡ Mặc định</button>
+      <button class="btn btn-primary" onclick="closeDoc()">✕ Đóng</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">🏠<span>Trang chủ</span></button>
+    <button class="nav-btn" id="nav-study" onclick="switchTab('study')">📘<span>Học tập</span></button>
+    <button class="nav-btn" id="nav-result" onclick="switchTab('result')">📊<span>Kết quả</span></button>
+  </nav>
+
+  <script>
+    const RANKS = ['HẠNG DE', 'HẠNG B', 'HẠNG C1', 'HẠNG D2'];
+    const TOTAL_BANK = 600;
+    const SIGN_SVGS = {
+      'P.102': `<svg class="sign-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#dc2626"/><rect x="12" y="25" width="40" height="14" rx="2" fill="#fff"/></svg>`,
+      'P.123a': `<svg class="sign-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#dc2626" stroke-width="6"/><path d="M40 44V28a8 8 0 0 0-8-8h-9" fill="none" stroke="#0f172a" stroke-width="5"/><polygon points="15,20 25,13 25,27" fill="#0f172a"/><line x1="16" y1="46" x2="48" y2="18" stroke="#dc2626" stroke-width="5"/></svg>`,
+      'R.302a': `<svg class="sign-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#1d4ed8"/><path d="M20 42V26h18" fill="none" stroke="#fff" stroke-width="5"/><polygon points="48,26 36,18 36,34" fill="#fff"/></svg>`,
+      'W.205a': `<svg class="sign-svg" viewBox="0 0 64 64"><polygon points="32,6 60,54 4,54" fill="#facc15" stroke="#dc2626" stroke-width="5" stroke-linejoin="round"/><path d="M32 22v24M18 36h28" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/></svg>`
+    };
+    const BASE_QUESTIONS = [
+      { id: 1, tag: 'Khái niệm', q: 'Người điều khiển phương tiện tham gia giao thông đường bộ gồm những đối tượng nào?', opts: ['Người điều khiển xe cơ giới, xe thô sơ và xe máy chuyên dùng', 'Chỉ người điều khiển ô tô', 'Người đi bộ và hành khách'], ans: 0, exp: 'Bao gồm người điều khiển xe cơ giới, xe thô sơ và xe máy chuyên dùng.' },
+      { id: 2, tag: 'Điểm liệt', q: 'Hành vi nào bị nghiêm cấm khi điều khiển xe trên đường?', opts: ['Bật đèn chiếu gần khi trời mưa', 'Điều khiển xe khi có nồng độ cồn', 'Giảm tốc độ qua đường hẹp'], ans: 1, exp: 'Điều khiển phương tiện khi có nồng độ cồn là hành vi bị nghiêm cấm.' },
+      { id: 3, tag: 'Biển báo', img: SIGN_SVGS['P.102'], q: 'Biển báo cấm đi ngược chiều yêu cầu người lái xe như thế nào?', opts: ['Được phép quay đầu ngay', 'Không được đi vào theo chiều đặt biển', 'Chỉ cấm ô tô tải'], ans: 1, exp: 'Cấm các loại xe đi vào theo chiều đặt biển (trừ xe ưu tiên theo quy định).' },
+      { id: 4, tag: 'Sa hình', q: 'Tại giao lộ không có đèn tín hiệu, thứ tự ưu tiên xét thế nào trước tiên?', opts: ['Xe rẽ phải', 'Xe ưu tiên theo quy định', 'Xe có trọng tải lớn hơn'], ans: 1, exp: 'Luôn xét xe ưu tiên theo quy định trước tiên.' },
+      { id: 5, tag: 'Đường bộ', q: 'Khi chuyển làn đường trên đường cao tốc, người lái xe cần làm gì?', opts: ['Tín hiệu báo hướng rẽ và quan sát an toàn', 'Giữ nguyên tốc độ và chuyển gấp', 'Chỉ cần bấm còi'], ans: 0, exp: 'Phải có tín hiệu báo hướng rẽ, quan sát bảo đảm an toàn mới được chuyển làn.' },
+      { id: 6, tag: 'Văn hóa & Đạo đức', q: 'Khi xảy ra va chạm giao thông nhẹ không thương vong, người lái xe nên xử sự thế nào?', opts: ['Rời khỏi hiện trường ngay', 'Giữ bình tĩnh, đảm bảo an toàn và giải quyết đúng quy định', 'Tranh cãi gây ùn tắc'], ans: 1, exp: 'Cần giữ bình tĩnh, bảo đảm an toàn giao thông và giải quyết theo quy định.' }
+    ];
+    const SIGNS = [
+      { code: 'P.102', name: 'Cấm đi ngược chiều', note: 'Cấm các xe đi vào trừ xe ưu tiên.' },
+      { code: 'P.123a', name: 'Cấm rẽ trái', note: 'Cấm rẽ trái tại giao lộ.' },
+      { code: 'R.302a', name: 'Hướng phải đi vòng chướng ngại vật', note: 'Đi sang phải chướng ngại vật.' },
+      { code: 'W.205a', name: 'Đường giao nhau cùng cấp', note: 'Chú ý quan sát xe từ các hướng.' }
+    ];
+
+    function buildFallback600() {
+      return Array.from({ length: TOTAL_BANK }, (_, i) => {
+        const b = BASE_QUESTIONS[i % BASE_QUESTIONS.length];
+        return {
+          id: i + 1, tag: b.tag,
+          q: i < BASE_QUESTIONS.length ? b.q : `${b.q} (Câu ${i + 1})`,
+          opts: [...b.opts], ans: b.ans, exp: b.exp,
+          img: i < BASE_QUESTIONS.length ? (b.img || '') : ''
+        };
+      });
+    }
+    function isValidQuestionList(data) {
+      return Array.isArray(data) && data.length > 0 && data.every((item) =>
+        item && typeof item.q === 'string' && Array.isArray(item.opts) && item.opts.length >= 2 &&
+        Number.isInteger(item.ans) && item.ans >= 0 && item.ans < item.opts.length
+      );
+    }
+
+    let QUESTIONS = buildFallback600();
+    let questionsLoaded = false;
+    const STORAGE_KEY = 'ontap_gpix_state_v1';
+    let state = loadState();
+    let mode = 'learn', qIndex = 0, picked = null, examTimer = null, secondsLeft = 0;
+
+    function defaultState() { return { rankIdx: 0, answers: {}, bookmarks: [], examHistory: [] }; }
+    function loadState() {
+      try { return { ...defaultState(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
+      catch { return defaultState(); }
+    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderHome(); }
+    function cycleRank() { state.rankIdx = (state.rankIdx + 1) % RANKS.length; saveState(); }
+    function resetProgress() {
+      if (!confirm('Xóa toàn bộ tiến độ, câu sai và đánh dấu?')) return;
+      state = defaultState(); saveState(); renderStudy();
+    }
+
+    function openDoc(sectionId) {
+      document.getElementById('docModal').classList.remove('hidden');
+      const target = sectionId ? document.getElementById(sectionId) : null;
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function jumpDoc(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function closeDoc() { document.getElementById('docModal').classList.add('hidden'); }
+    function changeScale(delta) {
+      const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-scale')) || 1;
+      const next = Math.min(1.4, Math.max(0.85, +(cur + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', next);
+    }
+    function resetScale() { document.documentElement.style.setProperty('--font-scale', 1); }
+
+    function renderHome() {
+      document.getElementById('rankBtn').textContent = RANKS[state.rankIdx];
+      const vals = Object.values(state.answers);
+      const ok = vals.filter(v => v === true).length;
+      const bad = vals.filter(v => v === false).length;
+      const done = vals.length;
+      const total = QUESTIONS.length || TOTAL_BANK;
+      const rem = Math.max(0, total - done);
+
+      document.getElementById('progText').textContent = `${done} / ${total}`;
+      document.getElementById('progBar').style.width = `${Math.min(100, (done / total) * 100)}%`;
+      document.getElementById('statOk').textContent = ok;
+      document.getElementById('statBad').textContent = bad;
+      document.getElementById('statRem').textContent = rem;
+      document.getElementById('wrongBadge').textContent = bad;
+
+      const lastExam = state.examHistory[state.examHistory.length - 1];
+      document.getElementById('resultSummary').innerHTML = `
+        Hạng đang chọn: <b>${RANKS[state.rankIdx]}</b><br>
+        Đã làm: <b>${done}/${total}</b> câu · Đúng: <b class="ok">${ok}</b> · Đang sai: <b class="bad">${bad}</b> · Đánh dấu: <b>${state.bookmarks.length}</b><br>
+        Thi thử gần nhất: <b>${lastExam ? `${lastExam.score}/${lastExam.total}` : 'Chưa có'}</b>
+      `;
+    }
+
+    function switchTab(tab) {
+      ['home', 'study', 'result'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'study') renderStudy();
+      if (tab === 'result') renderHome();
+    }
+
+    function openMode(nextMode) {
+      mode = nextMode; qIndex = 0; picked = null; clearInterval(examTimer);
+      if (nextMode === 'exam') {
+        secondsLeft = 15 * 60;
+        examTimer = setInterval(() => {
+          secondsLeft = Math.max(0, secondsLeft - 1);
+          const el = document.getElementById('timerText');
+          if (el) el.textContent = formatTime(secondsLeft);
+        }, 1000);
+      }
+      switchTab('study');
+    }
+    function formatTime(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+    function getPool() {
+      if (mode === 'wrong') return QUESTIONS.filter(q => state.answers[q.id] === false);
+      if (mode === 'saved') return QUESTIONS.filter(q => state.bookmarks.includes(q.id));
+      if (mode === 'hard') return QUESTIONS.filter(q => q.tag === 'Điểm liệt' || q.tag === 'Sa hình');
+      return QUESTIONS;
+    }
+
+    function renderQuestionMedia(q) {
+      if (!q.img) return '';
+      if (q.img.trim().startsWith('<svg')) {
+        return `<div class="diagram-box" style="margin-bottom:10px;">${q.img}</div>`;
+      }
+      return `<img class="q-img" src="${q.img}" alt="Minh họa câu ${q.id}" onerror="this.style.display='none'">`;
+    }
+
+    function renderStudy() {
+      const box = document.getElementById('studyBox');
+      if (mode === 'signs') {
+        box.innerHTML = `<div class="list-title" style="margin-bottom:10px;">Tra cứu biển báo nhanh</div>` +
+          SIGNS.map(s => `<div class="list-item" style="margin-top:0;margin-bottom:8px;"><div class="list-left">${SIGN_SVGS[s.code] || ''}<div><div class="list-title">${s.code} — ${s.name}</div><div class="list-desc">${s.note}</div></div></div></div>`).join('');
+        return;
+      }
+      const pool = getPool();
+      if (!pool.length) {
+        box.innerHTML = `<div class="list-title">Chưa có câu hỏi trong mục này</div><div class="row-btns"><button class="btn btn-primary" onclick="openMode('learn')">Quay lại Học tập</button></div>`;
+        return;
+      }
+      if (qIndex >= pool.length) qIndex = 0;
+      const q = pool[qIndex];
+      const isSaved = state.bookmarks.includes(q.id);
+      box.innerHTML = `
+        <div class="quiz-meta">
+          <span>${mode === 'exam' ? `Thi thử (${RANKS[state.rankIdx]})` : `Chế độ: ${mode}`} · ${qIndex + 1}/${pool.length}</span>
+          <span>${mode === 'exam' ? `⏱ <b id="timerText">${formatTime(secondsLeft)}</b>` : q.tag}</span>
+        </div>
+        <div class="q-text">${q.id}. ${q.q}</div>
+        ${renderQuestionMedia(q)}
+        ${q.opts.map((opt, idx) => {
+          let cls = 'opt';
+          if (picked !== null) {
+            if (idx === q.ans) cls += ' correct';
+            else if (idx === picked) cls += ' wrong';
+          }
+          return `<button class="${cls}" onclick="choose(${idx})">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+        }).join('')}
+        ${picked !== null ? `<div class="explain"><b>Giải thích:</b> ${q.exp}</div>` : ''}
+        <div class="row-btns">
+          <button class="btn btn-soft" onclick="toggleSave(${q.id})">${isSaved ? '🔖 Đã lưu' : '🏷 Đánh dấu'}</button>
+          <button class="btn btn-soft" onclick="prevQ()">← Trước</button>
+          <button class="btn btn-primary" onclick="nextQ()">Tiếp →</button>
+          ${mode === 'exam' ? `<button class="btn btn-soft" onclick="finishExam()">Nộp bài</button>` : ''}
+        </div>
+      `;
+    }
+
+    function choose(idx) {
+      const q = getPool()[qIndex];
+      picked = idx; state.answers[q.id] = (idx === q.ans);
+      saveState(); renderStudy();
+    }
+    function toggleSave(id) {
+      const i = state.bookmarks.indexOf(id);
+      if (i >= 0) state.bookmarks.splice(i, 1); else state.bookmarks.push(id);
+      saveState(); renderStudy();
+    }
+    function prevQ() { const p = getPool(); picked = null; qIndex = (qIndex - 1 + p.length) % p.length; renderStudy(); }
+    function nextQ() { const p = getPool(); picked = null; qIndex = (qIndex + 1) % p.length; renderStudy(); }
+    function finishExam() {
+      clearInterval(examTimer);
+      const score = QUESTIONS.filter(q => state.answers[q.id] === true).length;
+      state.examHistory.push({ score, total: QUESTIONS.length, at: Date.now() });
+      saveState(); alert(`Đã nộp bài: ${score}/${QUESTIONS.length} câu đúng.`); switchTab('result');
+    }
+
+    async function initQuestions() {
+      if (questionsLoaded) return;
+      questionsLoaded = true;
+      try {
+        const res = await fetch('./questions.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (isValidQuestionList(data)) {
+            QUESTIONS = data.map((item, idx) => ({
+              id: Number.isInteger(item.id) ? item.id : idx + 1,
+              tag: typeof item.tag === 'string' && item.tag ? item.tag : 'Ôn tập',
+              q: item.q, opts: item.opts, ans: item.ans,
+              exp: typeof item.exp === 'string' ? item.exp : '',
+              img: typeof item.img === 'string' ? item.img : (BASE_QUESTIONS[idx]?.img || '')
+            }));
+          }
+        }
+      } catch (_) {}
+      renderHome();
+    }
+    initQuestions();
+  </script>
+</body>
+</html>
