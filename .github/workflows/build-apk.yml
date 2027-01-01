@@ -25,8 +25,40 @@ jobs:
 
       - name: Prepare web folder & Capacitor config
         run: |
+          set -e
+          rm -rf www
           mkdir -p www
           cp index.html www/index.html
+          [ -f style.css ] && cp style.css www/style.css || true
+          [ -f app.js ] && cp app.js www/app.js || true
+          [ -d assets ] && cp -r assets www/assets || true
+          [ -d data ] && cp -r data www/data || true
+
+          node - <<'NODE'
+          const fs = require('fs');
+          const base = [
+            ['Khái niệm', 'Người điều khiển phương tiện tham gia giao thông đường bộ gồm những đối tượng nào?', ['Người điều khiển xe cơ giới, xe thô sơ và xe máy chuyên dùng', 'Chỉ người điều khiển ô tô', 'Người đi bộ và hành khách'], 0, 'Bao gồm người điều khiển xe cơ giới, xe thô sơ và xe máy chuyên dùng.'],
+            ['Điểm liệt', 'Hành vi nào bị nghiêm cấm khi điều khiển xe trên đường?', ['Bật đèn chiếu gần khi trời mưa', 'Điều khiển xe khi có nồng độ cồn', 'Giảm tốc độ qua đường hẹp'], 1, 'Điều khiển phương tiện khi có nồng độ cồn là hành vi bị nghiêm cấm.'],
+            ['Biển báo', 'Biển báo cấm đi ngược chiều yêu cầu người lái xe như thế nào?', ['Được phép quay đầu ngay', 'Không được đi vào theo chiều đặt biển', 'Chỉ cấm ô tô tải'], 1, 'Cấm các loại xe đi vào theo chiều đặt biển (trừ xe ưu tiên theo quy định).'],
+            ['Sa hình', 'Tại giao lộ không có đèn tín hiệu, thứ tự ưu tiên xét thế nào trước tiên?', ['Xe rẽ phải', 'Xe ưu tiên theo quy định', 'Xe có trọng tải lớn hơn'], 1, 'Luôn xét xe ưu tiên theo quy định trước tiên.'],
+            ['Đường bộ', 'Khi chuyển làn đường trên đường cao tốc, người lái xe cần làm gì?', ['Tín hiệu báo hướng rẽ và quan sát an toàn', 'Giữ nguyên tốc độ và chuyển gấp', 'Chỉ cần bấm còi'], 0, 'Phải có tín hiệu báo hướng rẽ, quan sát bảo đảm an toàn mới được chuyển làn.'],
+            ['Văn hóa & Đạo đức', 'Khi xảy ra va chạm giao thông nhẹ không thương vong, người lái xe nên xử sự thế nào?', ['Rời khỏi hiện trường ngay', 'Giữ bình tĩnh, đảm bảo an toàn và giải quyết đúng quy định', 'Tranh cãi gây ùn tắc'], 1, 'Cần giữ bình tĩnh, bảo đảm an toàn giao thông và giải quyết theo quy định.']
+          ];
+          const out = Array.from({ length: 600 }, (_, i) => {
+            const [tag, q, opts, ans, exp] = base[i % base.length];
+            return {
+              id: i + 1,
+              tag,
+              q: i < base.length ? q : `${q} (Câu ${i + 1})`,
+              opts,
+              ans,
+              exp
+            };
+          });
+          fs.writeFileSync('www/questions.json', JSON.stringify(out), 'utf8');
+          console.log('Generated www/questions.json:', out.length);
+          NODE
+
           cat <<'EOF' > capacitor.config.json
           {
             "appId": "com.example.ontapgpix",
@@ -34,6 +66,7 @@ jobs:
             "webDir": "www"
           }
           EOF
+
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap add android
